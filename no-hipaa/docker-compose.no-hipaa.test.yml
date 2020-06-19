@@ -3,13 +3,13 @@ version: '3.4'
 services:
   sut:
     build:
-      context: .
-      dockerfile: Dockerfile_test
+      context: ../
+      dockerfile: Dockerfile
     links:
         - parse
     volumes:
-        - ./scripts/wait-for-parse.sh:/app/wait-for-parse.sh
-        - ./scripts/test.sh:/app/test.sh
+        - ../scripts/wait-for-parse.sh:/app/wait-for-parse.sh
+        - ../scripts/test.sh:/app/test.sh
     depends_on:
       - parse
     command: ["/app/wait-for-parse.sh", "db", "bash", "/app/test.sh"]
@@ -31,9 +31,9 @@ services:
     ports:
         - ${PORT}:${PORT}
     volumes:
-        - ./scripts/wait-for-postgres.sh:/parse/wait-for-postgres.sh
-        - ./index.js:/parse/index.js
-        - ./cloud:/parse/cloud
+        - ../scripts/wait-for-postgres.sh:/parse/wait-for-postgres.sh
+        - ../index.js:/parse/index.js
+        - ../cloud:/parse/cloud
     command: ["./wait-for-postgres.sh", "db", "npm", "start"]
     links:
         - db
@@ -42,7 +42,7 @@ services:
   db:
     build:
       context: .
-      dockerfile: Dockerfile_postgis_no_hipaa
+      dockerfile: Dockerfile
     environment:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       PG_PARSE_USER: ${PG_PARSE_USER}
